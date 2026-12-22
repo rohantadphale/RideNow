@@ -32,10 +32,6 @@ A road counts as wet for 2 hours after rain in warm daylight, otherwise 4. This 
 
 ## Select Avatars
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/778fbaf7-b7ca-4bee-9817-31443098fd96" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8161e2af-4669-46a3-bde2-d7656099c97e" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4a53f380-d23c-4be3-8b9c-1f239022f66e" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4a860c82-e5d7-4f5a-99f6-72961f19fc2a" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1d20fa0e-55d7-426f-adcf-8a71125898a3" />
 
 
 ## Widget parameters

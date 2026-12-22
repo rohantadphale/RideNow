@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900;font-display:block}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b0d13}
+#S{position:absolute;inset:0;width:1920px;height:1080px;image-rendering:pixelated}
+#card{position:absolute;left:0;top:0;width:380px;height:560px;border:0;transform-origin:0 0;background:transparent}
+.t{position:absolute;font-family:Inter;color:#fff;margin:0;white-space:nowrap}
+#hl{position:absolute;border:5px solid #f8d030;border-radius:14px;box-shadow:0 0 0 4px #0c0e18}
+#hl2{position:absolute;border:5px solid #f8d030;border-radius:12px;box-shadow:0 0 0 4px #0c0e18}
+.chip{position:absolute;font-family:Inter;font-weight:700;font-size:46px;color:#0c0e18;padding:14px 30px;border-radius:999px;box-shadow:0 6px 0 #0c0e18}
+.name{position:absolute;font-family:Inter;font-weight:700;font-size:42px;color:#dfe5ee;text-align:center;width:320px}
+</style></head><body>
+<canvas id="S" width="1920" height="1080"></canvas>
+<iframe id="card" src="pageA.html"></iframe>
+<div id="hl"></div><div id="hl2"></div>
+<p class="t" id="cap1" style="left:120px;top:330px;font-size:50px;font-weight:700;line-height:1.2;color:#0c0e18"></p>
+<p class="t" id="c3a" style="left:120px;top:380px;font-size:84px;font-weight:800;line-height:1.05;white-space:normal;width:820px">It reads your<br>next 6 hours.</p>
+<p class="t" id="c3b" style="left:120px;top:600px;font-size:46px;font-weight:500;color:#a9b3c2;white-space:normal;width:800px">And tells you when to be back.</p>
+<div class="chip" id="chip"></div>
+<div id="names"></div>
+<p class="t" id="o1" style="left:0;width:1920px;text-align:center;top:640px;font-size:52px;font-weight:700"></p>
+<p class="t" id="o2" style="left:0;width:1920px;text-align:center;top:730px;font-size:40px;font-weight:500;color:#dfe5ee"></p>
+<script>
+const BPM=150,B=60/BPM;
+const S=document.getElementById('S'),X=S.getContext('2d');X.imageSmoothingEnabled=false;
+const $=i=>document.getElementById(i);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=u=>1-Math.pow(1-clamp(u),3),back=u=>{u=clamp(u);const c=1.7;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+let F,V,vc,av=[],geo={};
+const RATE={3:'#4fd18b',2:'#a5d65a',1:'#f0b445',0:'#e2604f'};
+// Pixel text in the project's own font (textRects from src/shared.js)
+function pix(str,x,y,k,a=1){if(a<=0)return;X.globalAlpha=a;for(const r of V.textRects(str,0,0,1)){X.fillStyle=r[4];X.fillRect(x+r[0]*k,y+r[1]*k,r[2]*k,r[3]*k)}X.globalAlpha=1}
+function pixW(str){let m=0;for(const r of V.textRects(str,0,0,1))m=Math.max(m,r[0]+r[2]);return m}
+// One of the app's real scenes, drawn by art.js at 182x84 and scaled 13x, right-aligned so the bike stays in frame
+function scene(t,st,night,outside){V.st=st;V.night=night;V.outside=outside;V.label=null;V.scene('v',t*31.25,{gy:72,bx:st===3?104:106,sx:90});X.drawImage(vc,1920-182*13,1080-84*13,182*13,84*13)}
+function dim(a){X.fillStyle=`rgba(8,10,16,${a})`;X.fillRect(0,0,1920,1080)}
+function hideAll(){for(const id of['card','hl','hl2','cap1','c3a','c3b','chip','names','o1','o2'])$(id).style.display='none'}
+const show=(id,css={})=>{const e=$(id);e.style.display='block';Object.assign(e.style,css);return e};
+const VERD=[['PRIME RIDE',0,0,'dry','Feels 15 to 33°C',3],['GOOD RIDE',1,0,'dry','Feels 10 to 14°C',2],['EASY RIDE',2,0,'dry','Feels 6 to 9°C',1],['HOLD OFF',3,0,'rain','Rain or a wet road',0],['PARK IT',3,0,'snow','Snow or ice risk',0]];
+window.renderAt=function(t){
+  hideAll();X.clearRect(0,0,1920,1080);X.globalAlpha=1;
+  if(t<5*B){ // 1 Hook: the rider stuck in the garage, rain outside
+    scene(t,3,1,'rain');dim(.45);
+    const s='SHOULD I RIDE TODAY?',n=Math.min(s.length,Math.floor(t/0.05+1e-6)+1);const a=s.slice(0,n),l1=a.slice(0,8),l2=a.slice(9);
+    pix(l1,120,330,14);pix(l2,120,470,14);
+  }else if(t<15*B){ // 2 Reveal
+    const u=t-5*B;scene(t,0,0,'dry');
+    const k=12,w=pixW('RIDENOW')*k,e=back(u/0.35);pix('RIDENOW',120,120-(1-e)*40,k,clamp(u/0.15));
+    show('cap1',{top:'230px',opacity:clamp((u-0.3)/0.3),transform:`translateY(${(1-ease((u-0.3)/0.4))*20}px)`}).innerHTML='An 8-bit iPhone widget that tells<br>you if it’s a good time to ride.';
+    if(u<0.25){X.fillStyle=`rgba(255,255,255,${1-u/0.25})`;X.fillRect(0,0,1920,1080)}
+  }else if(t<25*B){ // 3 The real card with a forecast run through the real rules
+    const u=t-15*B;const g=X.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#141a26');g.addColorStop(1,'#0b0d13');X.fillStyle=g;X.fillRect(0,0,1920,1080);
+    F.__X.tk=t*31.25;F.__X.draw();
+    const k=geo.k,top=geo.top+(1-ease(u/0.45))*700;show('card',{transform:`translate(${geo.left}px,${top}px) scale(${k})`});
+    show('c3a',{opacity:clamp((u-0.2)/0.3),transform:`translateX(${(1-ease((u-0.2)/0.4))*-40}px)`});
+    const h=clamp((u-1.6)/0.2);if(h>0){for(const [id,r] of [['hl',geo.say],['hl2',geo.col]])show(id,{left:geo.left+r.x*k-12+'px',top:top+r.y*k-10+'px',width:r.w*k+14+'px',height:r.h*k+10+'px',opacity:h,transform:`scale(${1+(1-ease((u-1.6)/0.3))*.08})`})}
+    show('c3b',{opacity:clamp((u-1.8)/0.3),transform:`translateY(${(1-ease((u-1.8)/0.4))*20}px)`});
+  }else if(t<35*B){ // 4 The verdicts, on the beat
+    const u=t-25*B,i=Math.min(4,Math.floor(u/(2*B))),v=VERD[i],w=u-i*2*B;scene(v[1]===3?0.4+w:t,v[1],v[2],v[3]);
+    const k=13,e=back(w/0.22);X.save();X.translate(120,110);X.scale(.85+.15*e,.85+.15*e);pix(v[0],0,0,k);X.restore();
+    show('chip',{left:'120px',top:'250px',background:RATE[v[5]],opacity:clamp((w-.05)/.1),transform:`translateY(${(1-ease((w-.05)/.2))*16}px)`}).textContent=v[4];
+  }else if(t<44*B){ // 5 Dress your rider: the real skins
+    const u=t-35*B;X.fillStyle='#12151c';X.fillRect(0,0,1920,1080);X.fillStyle='#1b202b';X.fillRect(0,780,1920,300);
+    const tw=pixW('DRESS YOUR RIDER')*10;pix('DRESS YOUR RIDER',(1920-tw)/2,120,10,clamp(u/0.12));
+    const nm=$('names');nm.style.display='block';let html='';
+    for(let i=0;i<5;i++){const a=u-(1+i)*B*0.5-0.2;if(a<0)continue;const s=back(a/0.3),cx=230+i*365,bb=geo.bb,K=Math.min(Math.floor(330/bb.w),Math.floor(540/bb.h)),w=bb.w*K,h=bb.h*K;
+      X.save();X.translate(cx,800);X.scale(s,s);X.drawImage(av[i],bb.x,bb.y,bb.w,bb.h,-w/2,-h,w,h);X.restore();
+      html+=`<div class="name" style="left:${cx-160}px;top:830px;opacity:${clamp(a/0.2)}">${V.NAMES[i]}</div>`}
+    nm.innerHTML=html;
+  }else{ // 6 Outro
+    const u=t-44*B;scene(t,0,1,'dry');dim(.72*clamp(u/0.3));
+    const k=22,w=pixW('RIDENOW')*k,e=back((u-.1)/0.35);X.save();X.translate(960,420);X.scale(.7+.3*e,.7+.3*e);pix('RIDENOW',-w/2,-77,k,clamp((u-.1)/.15));X.restore();
+    show('o1',{opacity:clamp((u-0.4)/0.3)}).textContent='Free. One script in Scriptable.';
+    show('o2',{opacity:clamp((u-0.7)/0.3)}).textContent='github.com/rohantadphale/RideNow';
+  }
+};
+window.ready=(async()=>{
+  await document.fonts.load('800 80px Inter');await document.fonts.load('500 40px Inter');await document.fonts.ready;
+  const fr=$('card');if(!fr.contentWindow.__X)await new Promise(r=>fr.addEventListener('load',r,{once:true}));
+  F=fr.contentWindow;V=F.__X;V.play=false;const d=F.document;
+  d.head.insertAdjacentHTML('beforeend','<style>body{background:transparent!important;padding:0!important}#bar,body>*:not(.w){display:none!important}.w{margin:0!important}</style>');
+  vc=d.createElement('canvas');vc.id='v';vc.width=182;vc.height=84;d.body.appendChild(vc);vc.style.display='none';
+  for(let i=0;i<5;i++){const c=d.createElement('canvas');c.width=50;c.height=60;V.avatar(c,V.SKINS[0][i]);av.push(c)}
+  {let x0=50,y0=60,x1=0,y1=0;for(const c of av){const a=c.getContext('2d').getImageData(0,0,50,60).data;for(let i=0;i<3000;i++)if(a[i*4+3]>0){const x=i%50,y=i/50|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}geo.bb={x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}
+  V.wear(V.SKINS[0][0]);V.view=-1;V.ui();
+  const cw=d.querySelector('.w'),R=e=>{const a=e.getBoundingClientRect();return{x:a.left,y:a.top,w:a.width,h:a.height}};
+  const cr=R(cw);fr.style.height=cr.h+'px';
+  geo.k=2.25;geo.left=1920-120-cr.w*geo.k;geo.top=(1080-cr.h*geo.k)/2;geo.say=R(d.getElementById('say'));
+  const cols=d.querySelectorAll('#oh>div');geo.col=R(cols[3]);
+  return true})();
+</script></body></html>

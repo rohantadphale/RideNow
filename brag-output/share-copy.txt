@@ -1,0 +1,1 @@
+I built an 8-bit iPhone widget that answers one question: should I ride right now? It reads the next 6 hours (feels-like temp, gusts, ice, roads still wet from rain) and gives you PRIME RIDE, HOLD OFF, or "Rain at 6 PM, be back by then." Free, one script in Scriptable: github.com/rohantadphale/RideNow

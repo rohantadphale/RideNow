@@ -2,6 +2,8 @@
 
 An 8-bit iPhone widget that tells you whether it's a good time to ride your motorcycle, now and over the next 6 hours. It runs in [Scriptable](https://scriptable.app), so there's no App Store app to install.
 
+[![RideNow launch video: tap to play](docs/ridenow-launch.jpg)](docs/ridenow-launch.mp4)
+
 ## Install
 
 1. Install Scriptable (1.8.1 or later for the refresh button).

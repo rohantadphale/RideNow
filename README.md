@@ -1,5 +1,6 @@
 # RideNow
 
+<img width="1440" height="270" alt="image" src="https://github.com/user-attachments/assets/094e8056-a246-4317-8b5b-81917a4ee6b4" />
 An 8-bit iPhone widget that tells you whether it's a good time to ride your motorcycle, now and over the next 6 hours. It runs in [Scriptable](https://scriptable.app), so there's no App Store app to install.
 
 ## Install
@@ -28,6 +29,10 @@ All in `src/rules.js`, scored on the feels-like temperature.
 | Gusts over 65 km/h | No ride |
 
 A road counts as wet for 2 hours after rain in warm daylight, otherwise 4. This is an estimate: it can't see ice, gravel or shade.
+
+## Select Avatars
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/778fbaf7-b7ca-4bee-9817-31443098fd96" />
+
 
 ## Widget parameters
 

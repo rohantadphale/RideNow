@@ -8,5 +8,5 @@ const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.
 await p.goto('http://127.0.0.1:8765/video.html');await p.evaluate(()=>window.ready);
 const shot=async(t,f)=>{await p.evaluate(t=>renderAt(t),t);await p.screenshot({path:f,type:'png'})};
 if(mode==='stills'){fs.mkdirSync('stills',{recursive:true});for(const t of process.argv.slice(3).map(Number))await shot(t,'stills/t'+t.toFixed(2)+'.png')}
-else{fs.mkdirSync('frames',{recursive:true});const N=Math.round(20.8*30);for(let i=0;i<N;i++)await shot(i/30,'frames/f'+String(i).padStart(4,'0')+'.png');console.log('frames',N)}
+else{fs.mkdirSync('frames',{recursive:true});const N=640;for(let i=0;i<N;i++)await shot(i/30,'frames/f'+String(i).padStart(4,'0')+'.png');console.log('frames',N)}
 console.log('errors',errs);await b.close();

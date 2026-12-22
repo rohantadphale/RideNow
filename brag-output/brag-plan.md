@@ -8,23 +8,24 @@
 **Share caption:** An 8-bit widget that answers one question: should I ride right now?
 
 ## Angle
-A tiny video game that only answers one question. Chiptune, pixel type in the project's own font, real scenes from `src/art.js` rendered live (not screenshots).
+A calm little video game that only answers one question. Soft chiptune, pixel type in the project's own font, real scenes from `src/art.js` rendered live (not screenshots). The main rider is the "Her" Rebel; the rider row alternates her and him.
 
-**Tone:** default — playful, punchy, clean. **Format:** landscape 1920×1080, 30 fps, 21 s.
-**Identity:** card bg `#12151c`, INK `#0c0e18`, rating colors `#4fd18b / #a5d65a / #f0b445 / #e2604f`, the project's 7-px pixel font (`textRects` from `src/shared.js`), SF/system sans for the card UI.
+**Tone:** calm but game-like (between `polished` and `default`): long holds, gentle eases, block-dissolve transitions like a game screen change. **Format:** landscape 1920×1080, 30 fps, 21.3 s.
+**Identity:** card bg `#12151c`, INK `#0c0e18`, rating colors `#4fd18b / #a5d65a / #f0b445 / #e2604f`, the project's 7-px pixel font (`textRects` from `src/shared.js`), Inter standing in for SF on captions.
 Only addition: a `?` glyph drawn in the same style (the font has none).
+**No easter eggs:** only the standard outfits (kits 0–4) are used; the render throws if a locked outfit (Beach day, Birthday suit, party hat…) is picked. Coffee, not cigarette.
 
 ## Music
-Synthesized chiptune, **120 BPM** (beat 0.5 s, bar 2 s), A minor → C major lift at the reveal. Square lead, triangle bass, noise drums. SFX in key, under the music: typing blips (hook), a rising "power-up" arpeggio on the reveal, a coin blip per verdict, a soft pop per rider skin.
+Synthesized lo-fi chiptune, **112.5 BPM** (one beat = 16 frames), Cmaj7–Am7–Fmaj7–G6. Quiet Am7 pad under the hook, then soft kick, brushes, rolling pulse arp, filtered lead. SFX in key and under the music: typing blips, a "level start" arpeggio into the reveal, a chime on the card highlight, a descending chime per verdict, a soft pluck per rider.
 
-## Storyboard (cuts on beats)
-| # | Time | Scene | On screen |
+## Storyboard (beats; cuts are block dissolves on the beat)
+| # | Beats (s) | Scene | On screen |
 |---|---|---|---|
-| 1 Hook | 0.0–2.0 | Dark garage-night sky, rain falling | Pixel type types in: **SHOULD I RIDE TODAY?** (done by 1.0 s, holds 1 s) |
-| 2 Reveal | 2.0–6.0 | Hard cut + flash: PRIME RIDE scene full-bleed, bike riding, petals | Caption: **RideNow** — "An 8-bit iPhone widget that answers." |
-| 3 Highlight: 6 hours | 6.0–10.0 | The real page card (`src/page.html`) with live forecast data: rain arriving at 6 PM | "It reads your next 6 hours." Card's own line: "Rain at 6 PM, be back by then" |
-| 4 Highlight: rules | 10.0–14.0 | Scene cycles every 0.8 s: PRIME → GOOD → EASY → HOLD OFF → PARK IT | Rule chip per verdict from README: "Feels 15–33°C", "Feels 10–14°C", "Feels 6–9°C", "Rain or wet road", "Snow or ice" |
-| 5 Highlight: rider | 14.0–17.5 | The five real skins pop in one by one | "Dress your rider." Rebel · Racer · Explorer · Café · Neon |
-| 6 Outro | 17.5–21.0 | Night ride scene, dimmed | **RIDENOW** · "Free. One script in Scriptable." · github.com/rohantadphale/RideNow |
+| 1 Hook | 0–5 (0–2.7) | Her in the garage at night, rain | **SHOULD I RIDE TODAY?** types in, one letter per 32nd note |
+| 2 Reveal | 5–12 (2.7–6.4) | PRIME RIDE scene, her riding | **RIDENOW** · "An 8-bit iPhone widget that tells you if it's a good time to ride." |
+| 3 6 hours | 12–19 (6.4–10.1) | Real `page.html` card, synthetic forecast through `judge()` | "It reads your next 6 hours." Highlight on "Rain at 6 PM, be back by then" and the 6 PM column. "And tells you when to be back." |
+| 4 Rules | 19–29 (10.1–15.5) | PRIME → GOOD → EASY → HOLD OFF → PARK IT, two beats each | Rule chip per verdict, from the README |
+| 5 Riders | 29–35 (15.5–18.7) | Her Rebel, him Racer, her Explorer, him Café, her Neon | DRESS YOUR RIDER |
+| 6 Outro | 35–40 (18.7–21.3) | Night ride (him), dimmed | **RIDENOW** · "Free. One script in Scriptable." · github.com/rohantadphale/RideNow |
 
-Data shown is synthetic forecast data run through the real `judge()` rules; no location or personal data.
+Data shown is synthetic forecast data run through the real rules; no location or personal data.

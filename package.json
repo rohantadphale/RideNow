@@ -1,0 +1,13 @@
+{
+  "name": "ridenow",
+  "version": "1.3.0",
+  "private": true,
+  "description": "An 8-bit iPhone widget that tells you if it's a good time to ride. Runs in Scriptable.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/rules.test.mjs test/font.test.mjs",
+    "sim": "python3 test/sim.py"
+  },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

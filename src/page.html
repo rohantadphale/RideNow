@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hornet</title><style>
+:root{--font-sans:-apple-system,system-ui,sans-serif;--text-primary:#191919;--text-secondary:#5c5f66;--bg-accent:#dcebfb;--text-accent:#0c447c;--btn:#f0f1f3;--pg:#fff}
+@media(prefers-color-scheme:dark){:root{--text-primary:#eee;--text-secondary:#a4a8b0;--bg-accent:#0c447c;--text-accent:#dcebfb;--btn:#2a2d33;--pg:#17181b}}
+body{margin:0 auto;padding:16px;max-width:380px;background:var(--pg);color:var(--text-primary);font-family:var(--font-sans)}
+button{font:inherit;font-size:14px;border:0;border-radius:8px;background:var(--btn);color:var(--text-primary);padding:0 14px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}</style></head><body>
+<style>
+.w{position:relative;overflow:hidden;border-radius:22px;background:#12151c;color:#fff;font-family:ui-rounded,"SF Pro Rounded",var(--font-sans)}
+.w canvas,.op canvas{display:block;width:100%;image-rendering:pixelated}
+.cap{font-size:13px;color:var(--text-secondary);margin:16px 0 6px}
+.hrs{display:flex;gap:4px;padding:0 14px}
+.hrs div{flex:1;text-align:center;font-size:11px;line-height:14px;color:#dfe5ee}
+.hrs i{display:block;height:7px;margin-bottom:2px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ctl button{min-height:44px;padding:0 6px}.ctl button[aria-pressed=true]{background:var(--bg-accent);color:var(--text-accent)}
+.sw{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--text-secondary)}
+.sw button{width:44px;height:44px;padding:0;border-radius:8px}.sw button[aria-pressed=true]{outline:2px solid var(--text-primary);outline-offset:2px}
+.row{display:flex;justify-content:space-between;padding:7px 16px;font-size:14px;border-top:1px solid #262b36}.row span{color:#a9b3c2}
+.up{display:block;text-align:center;line-height:44px;border-radius:8px;background:var(--btn);font-size:14px}
+#ph{position:absolute;width:1px;height:1px;opacity:0}#ph:focus-visible+*,.up:focus-within{outline:2px solid var(--text-accent)}#skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#skins button{padding:8px 0;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;border:2px solid transparent}#skins button[aria-pressed=true]{border-color:var(--text-accent);background:var(--bg-accent)}
+#skins canvas{width:100px;image-rendering:pixelated}.q{font:700 52px/120px ui-monospace,Menlo,monospace;color:var(--text-secondary)}
+#mm{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;align-items:start}#pv{position:sticky;top:8px;background:var(--btn);border-radius:12px;padding:10px 4px}#av{display:block;width:120px;image-rendering:pixelated}
+.mx{display:flex;align-items:center;gap:4px;margin-bottom:6px}.mx div{flex:1;text-align:center;line-height:1.25;min-width:0}.mx small{display:block;font-size:11px;color:var(--text-secondary)}.mx b{font-size:14px;font-weight:500}.mx button{width:44px;height:44px;padding:0;font-size:22px}.mx[hidden],#skins button[hidden]{display:none}#secret{display:block;font-size:11px;min-height:14px;color:var(--text-secondary)}</style>
+<div id="bar" style="position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;margin:-16px -16px 14px;padding:12px 16px;background:var(--pg);border-bottom:1px solid var(--btn)"><span id="tmsg" aria-live="polite" style="flex:1;font-size:13px">Your next 6 hours</span><button id="save" style="min-height:44px" disabled>Save</button></div>
+<div class="w op"><canvas id="o" width="182" height="84" role="img" aria-label="Animated ride scene"></canvas><p id="say" style="margin:12px 16px 0;font-size:16px;font-weight:500"></p><canvas id="of" width="182" height="14" role="img" style="margin-top:10px"></canvas><div class="hrs" id="oh" style="padding:3px 0 10px;gap:0"></div><div id="rows"></div></div>
+<div style="margin-top:10px"><button id="pp" style="min-height:44px">Pause</button></div>
+<p class="cap">Preview other weather</p><div class="ctl" id="ctl"></div>
+<p class="cap">Rider</p><div class="ctl" id="bd"></div>
+<p class="cap">Choose a skin</p><div id="skins"></div>
+<p class="cap">Mix and match</p><div id="mm"><button id="pv" aria-label="Your rider"><canvas id="av" width="50" height="60" aria-hidden="true"></canvas><small id="secret" aria-live="polite"></small></button><div id="mix"></div></div>
+<div class="ctl" id="rd" style="margin-top:12px"></div><div class="ctl" id="sm" style="margin-top:8px"></div>
+<p class="cap">Forecast by Open-Meteo. This is a guide: it can't see ice, gravel or a road that is still wet.</p>
+<div hidden><canvas id="m" width="182" height="64"></canvas><canvas id="s" width="86" height="86"></canvas></div>
+<script>window.__D=/*DATA*/null;</script><script>/*BUNDLE*/</script></body></html>
